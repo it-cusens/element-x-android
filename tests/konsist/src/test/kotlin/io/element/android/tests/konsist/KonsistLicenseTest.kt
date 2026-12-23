@@ -30,6 +30,8 @@ class KonsistLicenseTest {
             .files
             .filter {
                 it.moduleName.startsWith("enterprise").not() &&
+                    // SENS: our own files have our own header.
+                    it.moduleName.startsWith("sens").not() &&
                     it.nameWithExtension != "locales.kt" &&
                     it.nameWithExtension != "CertificateVerifier.kt" &&
                     it.name.startsWith("Template ").not()
@@ -49,6 +51,8 @@ class KonsistLicenseTest {
             .files
             .filter {
                 it.moduleName.endsWith("rustls-tls").not() &&
+                // SENS: our own files have our own header.
+                it.moduleName.startsWith("sens").not() &&
                 it.nameWithExtension != "locales.kt" &&
                 it.nameWithExtension != "KonsistLicenseTest.kt" &&
                     it.name.startsWith("Template ").not()

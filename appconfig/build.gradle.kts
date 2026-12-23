@@ -51,4 +51,6 @@ dependencies {
     implementation(libs.androidx.annotationjvm)
     implementation(libs.androidx.corektx)
     implementation(projects.libraries.matrix.api)
+    // SENS: for the addresses of our guides.
+    implementation(projects.sens.api)
 }

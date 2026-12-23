@@ -27,6 +27,7 @@ object NotificationConfig {
      */
     const val SHOW_QUICK_REPLY_ACTION = true
 
+    // SENS: our green.
     @ColorInt
-    val NOTIFICATION_ACCENT_COLOR: Int = "#FF0DBD8B".toColorInt()
+    val NOTIFICATION_ACCENT_COLOR: Int = "#FF0C5118".toColorInt()
 }

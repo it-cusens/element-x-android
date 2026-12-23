@@ -33,10 +33,8 @@ object ModulesConfig {
             AnalyticsConfig.Disabled
         }
     } else {
-        println("Analytics enabled with Posthog and Sentry")
-        AnalyticsConfig.Enabled(
-            withPosthog = true,
-            withSentry = true,
-        )
+        // SENS: no analytics or crash reports to Element's services.
+        println("Analytics disabled")
+        AnalyticsConfig.Disabled
     }
 }

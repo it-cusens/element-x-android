@@ -30,7 +30,7 @@ import kotlin.time.Duration.Companion.seconds
 
 /** What the key service knows about the member. */
 @Serializable
-data class KeyServiceState(
+data class KeyServiceAnswer(
     val optedOut: Boolean,
     val keyId: String? = null,
     val makeDefault: Boolean,
@@ -86,7 +86,7 @@ class MemberRequests(
 
     // region Key service
 
-    suspend fun state(): KeyServiceState = send("GET", keyServiceUrl.with("state")).decode()
+    suspend fun state(): KeyServiceAnswer = send("GET", keyServiceUrl.with("state")).decode()
 
     /** Hands out the stored key. The member gets an e-mail about it. */
     suspend fun openStoredKey(): StoredKey = send("POST", keyServiceUrl.with("open")).decode()

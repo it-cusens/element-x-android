@@ -46,7 +46,7 @@ private class RustMemberSession(
 
     /** Any request does it, because the SDK renews a token when the server refuses it. */
     override suspend fun renewAccessToken() {
-        client.encryptionService.doesBackupExistOnServer().getOrThrow()
+        client.encryptionService.doesBackupExistOnServer().onFailure { throw it }
     }
 
     override suspend fun importSecrets(bundle: String, backupInfo: String) = withContext(dispatchers.io) {

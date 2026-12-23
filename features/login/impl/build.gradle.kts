@@ -77,6 +77,8 @@ dependencies {
     implementation(projects.libraries.oauth.api)
     implementation(projects.libraries.preferences.api)
     implementation(projects.libraries.uiUtils)
+    // SENS: the message when our server can't be reached.
+    implementation(projects.sens.api)
     implementation(libs.androidx.browser)
     implementation(libs.androidx.webkit)
     api(projects.features.login.api)

@@ -182,6 +182,8 @@ class KonsistClassNameTest {
                 "Oss",
                 "Preferences",
                 "Rust",
+                // SENS: our own classes.
+                "Sens",
                 "SharedPreferences",
             )
             .assertEmpty()

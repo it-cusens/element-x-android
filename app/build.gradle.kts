@@ -283,6 +283,7 @@ dependencies {
     } else {
         implementation(projects.features.enterprise.implFoss)
         // SENS: our own code, which adapts the app through Element's extension points for companies.
+        implementation(projects.sens.impl)
         implementation(projects.appicon.element)
     }
     allFeaturesImpl(project)

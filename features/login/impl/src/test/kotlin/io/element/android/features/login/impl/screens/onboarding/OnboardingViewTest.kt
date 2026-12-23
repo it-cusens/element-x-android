@@ -20,6 +20,7 @@ import androidx.compose.ui.test.v2.runAndroidComposeUiTest
 import com.google.testing.junit.testparameterinjector.KotlinTestParameters.namedTestValues
 import com.google.testing.junit.testparameterinjector.TestParameter
 import io.element.android.features.login.impl.R
+import io.element.android.features.login.impl.error.ChangeServerError
 import io.element.android.features.login.impl.login.LoginMode
 import io.element.android.features.login.impl.login.aLoginModeState
 import io.element.android.libraries.architecture.AsyncData
@@ -155,6 +156,37 @@ class OnboardingViewTest : RobolectricTestParameter() {
             ),
         )
         clickOn(CommonStrings.action_ok)
+        eventSink.assertSingle(OnBoardingEvent.ClearError)
+    }
+
+    // SENS: our server can't be reached.
+    @Test
+    fun `when our server can't be reached - try again clears the error and signs in again`() = runAndroidComposeUiTest {
+        val eventSink = EventsRecorder<OnBoardingEvent>()
+        val accountProvider = AccountProvider.Generic("example.org")
+        setOnboardingView(
+            state = anOnBoardingState(
+                defaultAccountProvider = accountProvider,
+                loginModeState = aLoginModeState(loginMode = AsyncData.Failure(ChangeServerError.InvalidServer)),
+                eventSink = eventSink,
+            ),
+        )
+        clickOn(CommonStrings.action_try_again)
+        eventSink.assertList(listOf(OnBoardingEvent.ClearError, OnBoardingEvent.OnSignIn(accountProvider)))
+    }
+
+    // SENS: our server can't be reached.
+    @Test
+    fun `when our server can't be reached - cancel only clears the error`() = runAndroidComposeUiTest {
+        val eventSink = EventsRecorder<OnBoardingEvent>()
+        setOnboardingView(
+            state = anOnBoardingState(
+                defaultAccountProvider = AccountProvider.Generic("example.org"),
+                loginModeState = aLoginModeState(loginMode = AsyncData.Failure(ChangeServerError.Error("timeout"))),
+                eventSink = eventSink,
+            ),
+        )
+        clickOn(CommonStrings.action_cancel)
         eventSink.assertSingle(OnBoardingEvent.ClearError)
     }
 

@@ -20,6 +20,9 @@ object SensConfiguration {
         canUseServerName = false,
     )
 
+    /** Keeps the members' recovery keys. */
+    const val KEY_SERVICE_URL = "https://element.cusens.eu/sens-key"
+
     /** Not running yet. Notifications start to work once it is. */
     const val PUSH_GATEWAY_URL = "https://push.cusens.eu/_matrix/push/v1/notify"
 

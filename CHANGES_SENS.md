@@ -10,6 +10,7 @@ The iPhone app has the same changes: `CHANGES_SENS.md` in `it-cusens/element-x-i
 | Icon, logo and green background | `sens/res`, one line in `app/build.gradle.kts`, one in `OnBoardingView.kt` |
 | Signs in to SENS only, without "Create account" and "Report a problem" | `SensEnterpriseService.kt` |
 | "We can't reach SENS" with "Try again" instead of a bare "Error" at sign-in | `ServerUnreachableDialog.kt`, `OnBoardingView.kt` |
+| A new phone confirms itself with the recovery key that SENS keeps, and a member without one gets one | `sens/impl/.../keys`, `SensClientEnterpriseHook.kt`, `SensSessionEnterpriseService.kt` |
 | No analytics, crash reports or maps from Element's services | `ModulesConfig.kt`; maps need a key that we don't set |
 | No error about missing notification services | `LoggedInView.kt` |
 
@@ -39,6 +40,12 @@ called "SENS Chat dbg" and has the app ID `eu.cusens.chat.local.debug`, so it ca
 git fetch https://github.com/element-hq/element-x-android tag v<version>
 git merge v<version>
 ```
+
+Then check what our code relies on:
+
+- `ClientEnterpriseHook` is still called right after a sign-in and before the first sync, and `SessionEnterpriseService.init()`
+  each time the app opens with a session.
+- `RustMatrixClient.innerClient` is still public. `SensMemberSessionFactory.kt` needs it for what Element's own types leave out.
 
 ## Not there yet
 

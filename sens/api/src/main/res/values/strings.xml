@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2026 SENS
+  ~
+  ~ SPDX-License-Identifier: AGPL-3.0-only
+  ~ Please see LICENSE files in the repository root for full details.
+  -->
+<resources>
+    <string name="sens_server_unreachable_title">"We can\'t reach SENS"</string>
+    <string name="sens_server_unreachable_message">"Check that you have internet, over Wi-Fi or mobile data, and try again. If your internet works, we may be working on the server: come back in a few minutes."</string>
+</resources>

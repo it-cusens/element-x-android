@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2026 SENS
+  ~
+  ~ SPDX-License-Identifier: AGPL-3.0-only
+  ~ Please see LICENSE files in the repository root for full details.
+  -->
+<resources>
+    <string name="sens_server_unreachable_title">"Nu te putem conecta la SENS"</string>
+    <string name="sens_server_unreachable_message">"Verifică dacă ai internet, pe Wi-Fi sau pe date mobile, și încearcă din nou. Dacă internetul îți merge, e posibil să lucrăm la server. Revino peste câteva minute."</string>
+</resources>

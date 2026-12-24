@@ -31,9 +31,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
+import eu.cusens.chat.api.ServerUnreachableDialog
 import io.element.android.compound.theme.ElementTheme
 import io.element.android.compound.tokens.generated.CompoundIcons
 import io.element.android.features.login.impl.R
+import io.element.android.features.login.impl.error.ChangeServerError
 import io.element.android.features.login.impl.login.LoginModeEvent
 import io.element.android.features.login.impl.login.LoginModeView
 import io.element.android.libraries.architecture.AsyncData
@@ -75,15 +77,29 @@ fun OnBoardingView(
     modifier: Modifier = Modifier,
 ) {
     val loginView = @Composable {
-        LoginModeView(
-            loginMode = state.loginModeState.loginMode,
-            onClearError = {
-                state.eventSink(OnBoardingEvent.ClearError)
-            },
-            onLearnMoreClick = onLearnMoreClick,
-            onOAuthDetails = onOAuthDetails,
-            onNeedLoginPassword = onNeedLoginPassword,
-        )
+        // SENS: our own words and "Try again", because the app only knows our server.
+        val unreachableProvider = state.defaultAccountProvider.takeIf { state.loginModeState.loginMode.errorOrNull() is ChangeServerError }
+        if (unreachableProvider != null) {
+            ServerUnreachableDialog(
+                onTryAgain = {
+                    state.eventSink(OnBoardingEvent.ClearError)
+                    state.eventSink(OnBoardingEvent.OnSignIn(unreachableProvider))
+                },
+                onDismiss = {
+                    state.eventSink(OnBoardingEvent.ClearError)
+                },
+            )
+        } else {
+            LoginModeView(
+                loginMode = state.loginModeState.loginMode,
+                onClearError = {
+                    state.eventSink(OnBoardingEvent.ClearError)
+                },
+                onLearnMoreClick = onLearnMoreClick,
+                onOAuthDetails = onOAuthDetails,
+                onNeedLoginPassword = onNeedLoginPassword,
+            )
+        }
         LocalNetworkPermissionDialogView(
             dialog = state.loginModeState.localNetworkPermissionDialog,
             onSubmit = {
@@ -134,7 +150,8 @@ private fun AddFirstAccountScaffold(
 ) {
     OnBoardingPage(
         modifier = modifier,
-        renderBackground = state.onBoardingLogoResId == null,
+        // SENS: our logo stands on the green background. It was: state.onBoardingLogoResId == null.
+        renderBackground = true,
         content = {
             Box(
                 modifier = Modifier.fillMaxSize(),

@@ -83,7 +83,8 @@ private fun Throwable.getReason(): String? {
             }
         }
         is PusherRegistrationFailure.AccountNotVerified -> null
-        is PusherRegistrationFailure.NoDistributorsAvailable -> "No distributors available"
+        // SENS: nothing members can fix. Almost nobody has such an app, and Google's service comes with our own Firebase project.
+        is PusherRegistrationFailure.NoDistributorsAvailable -> null
         is PusherRegistrationFailure.NoProvidersAvailable -> "No providers available"
         else -> "Other error: $message"
     }

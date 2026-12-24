@@ -233,6 +233,8 @@ androidComponents {
     val gitBranchName = providers.of(GitBranchNameValueSource::class.java) {}
 
     onVariants { variant ->
+        // SENS: our icons, pictures and texts, which replace those with the same name in Element's modules.
+        variant.sources.res?.addStaticSourceDirectory("../sens/res")
         variant.buildConfigFields?.put("GIT_REVISION", gitRevision.map { BuildConfigField("String", "\"$it\"", null) })
         variant.buildConfigFields?.put("GIT_BRANCH_NAME", gitBranchName.map { BuildConfigField("String", "\"$it\"", null) })
 
@@ -280,6 +282,8 @@ dependencies {
         implementation(projects.appicon.enterprise)
     } else {
         implementation(projects.features.enterprise.implFoss)
+        // SENS: our own code, which adapts the app through Element's extension points for companies.
+        implementation(projects.sens.impl)
         implementation(projects.appicon.element)
     }
     allFeaturesImpl(project)
